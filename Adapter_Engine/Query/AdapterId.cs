@@ -41,6 +41,8 @@ namespace BH.Engine.Adapter
 
         [Description("Returns the BHoMObject's Id of the provided FragmentType, casted to its type.\n" +
             "If more than one matching IdFragment is found, an error is returned.")]
+        [Input("bHoMObject", "The BHoMObject whose adapter Id is being queried.")]
+        [Input("adapterIdFragmentType", "The type of the adapter Id fragment to retrieve.")]
         [Input("notFoundWarning", "If true, a Warning is issued when no matching ID is found.")]
         public static T AdapterId<T>(this IBHoMObject bHoMObject, Type adapterIdFragmentType, bool notFoundWarning = true)
         {
