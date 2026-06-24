@@ -40,6 +40,7 @@ namespace BH.Engine.Adapter
         [Description("Returns a list of MethodInfo with all methods contained in classes whose name ends with `Adapter`.")]
         public static List<MethodInfo> AdapterMethods()
         {
+            // sandbox CI test marker (2026-06-24): exercises CI_Toolkit develop after PRs #80-#85; close without merging.
             // If the list exists already, return it
             if (m_AdapterMethodsList != null && m_AdapterMethodsList.Count > 0)
                 return m_AdapterMethodsList;
