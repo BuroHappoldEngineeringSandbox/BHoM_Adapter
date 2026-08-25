@@ -1,0 +1,19 @@
+# Throwaway probe: runs ci-versioning from a specific CI_Toolkit branch so the subject-set
+# mechanism can be observed on a repository whose Build directory does not exist.
+name: Versioning probe
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ci-versioning:
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 90
+    steps:
+      - uses: BuroHappoldEngineeringSandbox/CI_Toolkit/.github/actions/ci-versioning@validate/item67
+        with:
+          fallback_token: ${{ secrets.GITHUB_TOKEN }}
